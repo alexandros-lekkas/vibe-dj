@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+takes/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.mid
+.env*
