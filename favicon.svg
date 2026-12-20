@@ -1,18 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vibe DJ">
-  <defs>
-    <linearGradient id="deck" x2=".75" y2="1">
-      <stop stop-color="#fffaf0"/>
-      <stop offset="1" stop-color="#d8ceb9"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="url(#deck)"/>
-  <circle cx="27" cy="32" r="21" fill="#191919"/>
-  <path d="M11 32a16 16 0 0 1 16-16M27 48a16 16 0 0 0 16-16" fill="none" stroke="#575755" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="27" cy="32" r="8" fill="#ff582f"/>
-  <circle cx="27" cy="32" r="2.5" fill="#191919"/>
-  <g fill="#191919" stroke="#191919" stroke-linecap="round">
-    <circle cx="54" cy="15" r="4"/>
-    <path d="M54 15v22L42 51" fill="none" stroke-width="4"/>
-    <path d="M47 45l-6 7" stroke-width="7"/>
-  </g>
+  <rect width="64" height="64" rx="17" fill="#ffead2"/>
+  <circle cx="28" cy="32" r="22" fill="#201f20"/>
+  <path d="M12 32a16 16 0 0 1 16-16m16 16a16 16 0 0 1-16 16" fill="none" stroke="#575450" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="28" cy="32" r="10" fill="#ff6034"/>
+  <circle cx="28" cy="32" r="3" fill="#201f20"/>
+  <path d="M56 15v21q0 4-3 7l-9 10" fill="none" stroke="#201f20" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="56" cy="15" r="4.5" fill="#201f20"/>
+  <path d="m50 46-6 7" stroke="#ff6034" stroke-width="8" stroke-linecap="round"/>
 </svg>
