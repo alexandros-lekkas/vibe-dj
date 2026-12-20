@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="16" fill="#191924"/>
-<path d="M12 30v5m10-16v27m10-35v42m10-30v18m10-13v8" stroke="#c3fa74" stroke-width="6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vibe DJ">
+  <defs>
+    <linearGradient id="vinyl" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#e4dcff"/>
+      <stop offset="1" stop-color="#a68bfa"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#15121f" stroke="#433a58" stroke-width="2"/>
+  <circle cx="32" cy="32" r="23" fill="url(#vinyl)"/>
+  <path d="M16 32h5l4-11 7 23 6-24 4 12h6" fill="none" stroke="#1b142a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.4"/>
 </svg>
