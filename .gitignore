@@ -10,3 +10,4 @@ takes/
 *.flac
 *.mid
 .env*
+samples/

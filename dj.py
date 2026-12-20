@@ -10,7 +10,9 @@ import numpy as np
 import parselmouth
 from scipy.ndimage import median_filter
 
-from engine import PARTS, PATTERNS, render
+from engine import render
+from music import choose_key, expand, snap
+from sequence import PARTS, PATTERNS
 
 
 def detect(source):
@@ -117,7 +119,11 @@ def arrange(spans, bpm, bars):
         if notes and notes[-1][0] == start:
             continue
         notes.append([start, length, n])
+    key = choose_key(notes)
+    notes = snap(notes, key)
     return {
+        "key": key,
+        "genre": "House",
         "bpm": bpm,
         "bars": bars,
         "melody": notes,
@@ -142,21 +148,55 @@ def main():
     hum.add_argument("source", type=Path)
     hum.add_argument("--bpm", type=int)
     hum.add_argument("--bars", type=int)
+    hum.add_argument(
+        "--over",
+        type=Path,
+        help="Layer the hook on an existing score and extend the loop",
+    )
+    hum.add_argument("--key", help="Tonic and mode, e.g. B minor")
     sub.add_parser("render").add_argument("source", type=Path)
     for cmd in sub.choices.values():
         cmd.add_argument("output", type=Path)
+    hum.add_argument(
+        "--live", action="store_true", help="Publish only the editable score"
+    )
     args = cli.parse_args()
     if args.action == "hum":
         if (args.bpm is not None and not 40 <= args.bpm <= 240) or (
             args.bars is not None and not 1 <= args.bars <= 96
         ):
             cli.error("Use 40–240 BPM and 1–96 bars.")
-        song = arrange(detect(args.source), args.bpm, args.bars)
+        spans = detect(args.source)
+        base = json.loads(args.over.read_text()) if args.over else None
+        bpm = args.bpm or (base and base["bpm"])
+        song = arrange(spans, bpm, args.bars)
+        target = args.key or (base and base.get("key")) or song["key"]
+        melody = snap(song["melody"], target)
+        if base:
+            song = expand(base, song["bars"])
+            song["bpm"] = bpm
+            song["transpose"] = 12 * round(
+                (68 - np.median([n for _, _, n in melody])) / 12
+            )
+            for section in song["sections"]:
+                if "lead" not in section:
+                    section.append("lead")
+        else:
+            song["chords"] = harmonize(melody, song["bars"])
+        song["key"] = target
+        song["melody"] = melody
     else:
         song = json.loads(args.source.read_text())
     args.output.mkdir(exist_ok=True, parents=True)
-    (args.output / "song.json").write_text(json.dumps(song, indent=2) + "\n")
+    score = args.output / "song.json"
+    if args.action == "hum" or args.source.resolve() != score.resolve():
+        temp = args.output / ".song.json.tmp"
+        temp.write_text(json.dumps(song, indent=2) + "\n")
+        temp.replace(score)
     print(f"{song['bars']} bars, {song['bpm']} BPM, {len(song['melody'])} notes")
+    if getattr(args, "live", False):
+        print(args.output / "song.json")
+        return
     render(song, args.output)
     print(args.output / "mix.mp3")
 

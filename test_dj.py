@@ -1,6 +1,8 @@
 import json
+import os
 import subprocess
 import sys
+from pathlib import Path
 
 import mido
 import numpy as np
@@ -8,7 +10,8 @@ import pytest
 from scipy.io import wavfile
 
 from dj import detect
-from engine import PARTS, SR, events
+from engine import SR
+from sequence import PARTS, events
 
 
 def test_hum(tmp_path):
@@ -32,6 +35,13 @@ def test_hum(tmp_path):
         [sys.executable, "dj.py", "hum", mp3, out, "--bpm", "120"], check=True
     )
     song = json.loads((out / "song.json").read_text())
+    live = tmp_path / "live"
+    subprocess.run(
+        [sys.executable, "dj.py", "hum", mp3, live, "--bpm", "120", "--live"],
+        check=True,
+    )
+    assert list(live.iterdir()) == [live / "song.json"]
+    assert json.loads((live / "song.json").read_text()) == song
     assert [n for _, _, n in song["melody"]] == pitches
     assert [a for a, _, _ in song["melody"]] == [0, 4, 8, 12]
     assert len(mido.MidiFile(out / "song.mid").tracks) == 7
@@ -51,3 +61,54 @@ def test_silence(tmp_path):
     wavfile.write(path, SR, np.zeros(SR, dtype="f4"))
     with pytest.raises(ValueError, match="No stable"):
         detect(path)
+
+
+def test_preview_catalog(tmp_path, monkeypatch):
+    import preview
+
+    monkeypatch.setattr(preview, "TAKES", tmp_path)
+    assert preview.catalog() == []
+    take = tmp_path / "draft"
+    take.mkdir()
+    score = take / "song.json"
+    score.write_text('{"bpm": 116}')
+    assert preview.catalog() == []
+    song = json.loads(preview.ROOT.joinpath("demo.json").read_text())
+    score.write_text(json.dumps(song))
+    (tmp_path / "alias").symlink_to(take, target_is_directory=True)
+    first = preview.catalog()
+    assert [s["name"] for s in first] == ["draft"]
+    assert preview.timeline(score, int(first[0]["version"]))["tracks"]["lead"]
+    song["sections"] = [["keys"]]
+    song["bpm"] = 96
+    score.write_text(json.dumps(song))
+    timestamp = int(first[0]["version"]) + 1000000000
+    os.utime(score, ns=(timestamp, timestamp))
+    updated = preview.catalog()
+    assert updated[0]["bpm"] == 96
+    assert updated[0]["version"] != first[0]["version"]
+    assert preview.timeline(score, timestamp)["tracks"]["lead"] == []
+    score.rename(take / "old.json")
+    assert preview.catalog() == []
+
+
+def test_layer_and_key(tmp_path):
+    from music import choose_key, expand, snap
+    from preview import timeline
+
+    score = json.loads((Path(__file__).parent / "demo.json").read_text())
+    score.update(
+        instruments={"rim": "909 Rim"},
+        lanes={"rim": [[1, 1, 37, 0.8]]},
+        bassline=[[0, 3, 36]],
+    )
+    larger = expand(score, 7)
+    assert larger["bars"] == 8 and larger["lanes"]["rim"][1][0] == 65
+    assert score["bars"] == 4
+    path = tmp_path / "song.json"
+    path.write_text(json.dumps(larger))
+    result = timeline(path, 1)
+    assert len(result["tracks"]) == 7
+    assert result["tracks"]["rim"][2][0] == 129
+    assert choose_key([[0, 4, 59], [4, 4, 62], [8, 4, 66], [12, 4, 59]]) == "B minor"
+    assert snap([[0, 3, 65]], "B minor") == [[0, 3, 64]]

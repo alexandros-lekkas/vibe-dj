@@ -10,7 +10,7 @@ uv run dj.py hum ~/Music/hook.mp3 takes/hook-01 --bars 4 --bpm 118
 uv run dj.py render takes/hook-01/song.json takes/hook-02
 ```
 
-Listen to **mix.mp3**. Each take also includes a stereo 44.1 kHz mix.wav, six aligned floating-point WAV stems, song.mid and song.json. Import the stems at time zero with unity gain to recreate the mix. MIDI captures notes and timing. Your DAW supplies its own sounds and effects. Reusing an output directory overwrites its files.
+Listen to **mix.mp3**. Each take also includes a stereo 44.1 kHz mix.wav, aligned floating-point WAV stems, song.mid and song.json. Import the stems at time zero with unity gain to recreate the mix. MIDI captures notes and timing. Your DAW supplies its own sounds and effects. Reusing an output directory overwrites its files.
 
 ## Recording a hook
 
@@ -30,3 +30,24 @@ Edit song.json and render it to a fresh directory.
 Keep recordings and scores in takes/ for local use. Only publish music you intend to share.
 
 Run `uv run ruff check`, `uv run ruff format --check` and `uv run pytest -q` to verify changes.
+
+## Live studio
+
+Install FFmpeg, run `python3 fetch_samples.py` once, then run `python3 preview.py` and open http://localhost:49321. On Linux with a systemd user session, `sh start-preview.sh` keeps the player available between sessions.
+
+Use **+ Hum** to import up to 90 seconds of a single melody. The browser detects notes locally, estimates a key on an empty song and fits new parts to an existing key. Longer phrases extend the loop. Click a lane to seek, expand it to choose a sound, or use M and S to mute and solo for listening. Change key or genre during playback. The audio thread applies edits on a beat.
+
+Optional text edits use the local Codex CLI signed in with ChatGPT. Only submit directions when you want the prompt and current score sent to OpenAI. This consumes Codex usage. Keep the service on loopback. Anyone who can use the editor can use the signed-in account for song edits.
+
+The project and up to 25 revisions live in browser storage for this origin. Use **Save** for a JSON backup before switching browsers or clearing site data. **Open** reads these studio snapshots. They contain note lanes, distinct from the chord and section format used by the CLI. Browser edits do not write back to disk.
+
+The latest local `takes/<name>/song.json` seeds the studio. Subsequent T3 file revisions join its undo history. Use `uv run dj.py hum hook.mp3 takes/current --live` for a new CLI project. Render the arrangement only when you need exports. The live and offline engines have different effects and mastering.
+
+## Samples
+
+The installer downloads, trims and converts individual samples to mono FLAC locally. The repository excludes audio files.
+
+- [Tone.js Instruments](https://github.com/nbrosowsky/tonejs-instruments) by nbrosowsky provides pitched samples under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- [Oramics Sampled](https://github.com/oramics/sampled) hosts the [LM-2](https://github.com/oramics/sampled/tree/master/DM/LM-2) and [Detroit TR-909](https://github.com/oramics/sampled/tree/master/DM/TR-909/Detroit) kits. Check upstream terms before distributing sounds or releasing music, particularly for the Detroit kit where licensing is unclear.
+
+Run `node --test synth.test.js` for the live engine tests.

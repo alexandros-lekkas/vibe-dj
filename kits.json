@@ -1,0 +1,29 @@
+{
+  "House": [
+    ["909-kick", 0, 1.24],
+    ["909-clap", 0, 0.79],
+    ["909-closed", 0, 1.55],
+    ["909-open", 0, 0.87],
+    ["bass-electric-As1", 34, 1.22],
+    ["organ-C4", 60, 0.52],
+    ["piano-C5", 72, 0.72]
+  ],
+  "Disco": [
+    ["linn-kick", 0, 1.1],
+    ["linn-clap", 0, 0.32],
+    ["linn-closed", 0, 0.23],
+    ["linn-open", 0, 0.15],
+    ["bass-electric-E2", 40, 1.12],
+    ["piano-C4", 60, 0.38],
+    ["guitar-electric-C4", 60, 0.86]
+  ],
+  "Deep house": [
+    ["909-kick", 0, 1.24],
+    ["linn-clap", 0, 0.3],
+    ["909-closed", 0, 1.3],
+    ["909-open", 0, 0.74],
+    ["bass-electric-E2", 40, 0.8],
+    ["piano-C4", 60, 0.35],
+    ["organ-C4", 60, 0.78]
+  ]
+}

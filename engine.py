@@ -1,58 +1,17 @@
 """A deterministic six-part synthesizer and multitrack MIDI writer."""
 
 import subprocess
+from functools import lru_cache
 
 import mido
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 
+from music import KITS, LIBRARY, ROOT, names
+from sequence import DRUMS, PROGRAMS, events
+
 SR = 44100
-DRUMS = {"kick": 36, "clap": 39, "hats": 42}
-PATTERNS = {
-    "kick": "X...X...X...X...",
-    "clap": "....X.......X...",
-    "hats": "..X..xX...X..xOx",
-}
-PROGRAMS = {"bass": 38, "keys": 4, "lead": 81}
-PARTS = [*DRUMS, *PROGRAMS]
-
-
-def events(song, part):
-    for i, active in enumerate(song["sections"]):
-        if part not in active:
-            continue
-        offset = i * song["bars"] * 16
-        if part == "lead":
-            for start, length, n in song["melody"]:
-                yield offset + start, length, n + song.get("transpose", 0), 0.94
-            continue
-        for bar, chord in enumerate(song["chords"]):
-            base = offset + bar * 16
-            if part == "keys":
-                for step, size, vol in [(0, 5, 0.85), (6, 3, 0.72), (12, 3, 0.58)]:
-                    for n in chord:
-                        yield base + step, size, n + 12, vol
-            elif part == "bass":
-                root = 33 + (chord[0] - 33) % 12
-                for step, size, delta in [
-                    (0, 3, 0),
-                    (6, 2, 0),
-                    (9, 2, 12),
-                    (12, 2, 0),
-                    (15, 1, 7),
-                ]:
-                    yield base + step, size, root + delta, 0.92
-            else:
-                pattern = song.get("patterns", {}).get(part, PATTERNS[part])
-                if len(pattern) != 16 or set(pattern) - set(".XxO"):
-                    raise ValueError(f"Invalid 16-step pattern for {part}")
-                for step, hit in enumerate(pattern):
-                    if hit == ".":
-                        continue
-                    velocity = {"kick": 1, "clap": 0.85, "hats": 0.88}[part]
-                    note = 46 if hit == "O" and part == "hats" else DRUMS[part]
-                    yield base + step, 1, note, velocity * (0.44 if hit == "x" else 1)
 
 
 def voice(part, n, d, rng):
@@ -100,6 +59,65 @@ def voice(part, n, d, rng):
     return x * np.clip((t[-1] - t) * 100, 0, 1)
 
 
+@lru_cache(maxsize=64)
+def pcm(source):
+    return np.frombuffer(
+        subprocess.check_output(
+            [
+                "ffmpeg",
+                "-nostdin",
+                "-loglevel",
+                "error",
+                "-i",
+                source,
+                "-ar",
+                str(SR),
+                "-ac",
+                "1",
+                "-f",
+                "f32le",
+                "-",
+            ]
+        ),
+        dtype="<f4",
+    )
+
+
+def sound(song, part, n, d, rng):
+    choice = song.get("instruments", {}).get(part)
+    if choice:
+        name, root, level = LIBRARY[choice]
+    else:
+        patch = {
+            "kick": 0,
+            "clap": 1,
+            "hats": 3 if n == 46 else 2,
+            "bass": 4,
+            "keys": 5,
+            "lead": 6,
+        }[part]
+        name, root, level = KITS[song.get("genre", "House")][patch]
+    source = ROOT / "samples" / (name + ".flac")
+    if not source.is_file():
+        return voice(part, n, d, rng)
+    clip = pcm(source)
+    if not root:
+        return clip * level
+    t = np.arange(round((d + 0.32) * SR)) / SR
+    x = (
+        np.interp(t * SR * 2 ** ((n - root) / 12), np.arange(len(clip)), clip, right=0)
+        * level
+    )
+    if part == "bass":
+        x += (
+            0.145
+            * np.sin(2 * np.pi * 440 * 2 ** ((n - 69) / 12) * t)
+            * np.minimum(1, t * 220)
+            * np.exp(-2 * t)
+        )
+    return x * np.exp(-np.maximum(0, t - d) * (53 if part == "bass" else 19))
+
+
 def render(song, out):
     if len(song["chords"]) != song["bars"] or not song["sections"]:
         raise ValueError("Supply one chord per bar and at least one section.")
@@ -113,10 +131,17 @@ def render(song, out):
     def tick(i):
         return round(120 * (i + (song.get("swing", 0) if i % 2 else 0)))
 
+    parts = names(song)
+    duck = np.ones(size, dtype=np.float32)
     mix = np.zeros((size, 2), dtype=np.float32)
-    for part in PARTS:
+    for part in parts:
         rng = np.random.default_rng(73)
-        channel = 9 if part in DRUMS else PARTS.index(part)
+        is_drum = (
+            part in DRUMS
+            or LIBRARY.get(song.get("instruments", {}).get(part), [None, 1])[1] == 0
+        )
+        melodic = [i for i in range(16) if i != 9]
+        channel = 9 if is_drum else melodic[parts.index(part) % 15]
         track = midi.add_track(part)
         if part in PROGRAMS:
             track.append(
@@ -127,8 +152,17 @@ def render(song, out):
         for start, length, n, v in events(song, part):
             a, b = tick(start), tick(start + length)
             pos = round(a / 120 * step * SR)
-            wave = voice(part, n, (b - a) / 120 * step, rng) * v
+            wave = sound(song, part, n, (b - a) / 120 * step, rng) * v
+            if part == "kick":
+                tail = duck[pos : pos + int(0.4 * SR)]
+                tail[:] = 1 - 0.64 * min(
+                    1, v * song.get("gain", {}).get("kick", 1)
+                ) * np.exp(-np.arange(len(tail)) / (SR * 0.068))
+            if part == "hats":
+                data[pos:] *= 0
             pan = 0.26 * np.sin(n) if part == "keys" else 0.1 if part == "hats" else 0
+            if parts.index(part) >= 6:
+                pan = 0.24 * np.sin(parts.index(part) * 2.1)
             end = min(size, pos + len(wave))
             data[pos:end, 0] += wave[: end - pos] * (1 - pan)
             data[pos:end, 1] += wave[: end - pos] * (1 + pan)
@@ -150,6 +184,8 @@ def render(song, out):
                 lag = round(step * beats * SR)
                 data[lag:, side] += level * data[:-lag, 1 - side]
         data *= song.get("gain", {}).get(part, 1)
+        if part == "bass":
+            data *= duck[:, None]
         mix += data
         wavfile.write(out / f"{part}.wav", SR, data)
         del data
@@ -158,7 +194,7 @@ def render(song, out):
     if not peak:
         raise ValueError("Empty mix. Check sections and gains.")
     gain = 0.88 / max(peak, 0.01)
-    for part in PARTS:
+    for part in parts:
         _, stem = wavfile.read(out / f"{part}.wav")
         stem *= gain
         wavfile.write(out / f"{part}.wav", SR, stem)
@@ -175,7 +211,8 @@ def render(song, out):
             str(out / "mix.wav"),
             "-b:a",
             "256k",
-            str(out / "mix.mp3"),
+            str(out / ".rendering.mp3"),
         ],
         check=True,
     )
+    (out / ".rendering.mp3").replace(out / "mix.mp3")
