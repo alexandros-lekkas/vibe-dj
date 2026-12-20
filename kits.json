@@ -25,5 +25,428 @@
     ["bass-electric-E2", 40, 0.8],
     ["piano-C4", 60, 0.35],
     ["organ-C4", 60, 0.78]
+  ],
+  "Tech house": [
+    ["vd-club-kick", 0, 1],
+    ["vd-stack-clap", 0, 0.48],
+    ["vd-wire-closed", 0, 0.26],
+    ["vd-wire-open", 0, 0.22],
+    ["wave-garage-bass", 36, 0.52],
+    ["wave-drawbar-organ", 60, 0.31],
+    ["wave-muted-pluck", 67, 0.39]
+  ],
+  "Afro house": [
+    ["vd-air-kick", 0, 1],
+    ["vd-palm-clap", 0, 0.48],
+    ["vd-silk-closed", 0, 0.26],
+    ["vd-silk-open", 0, 0.22],
+    ["wave-sub-bass", 36, 0.52],
+    ["wave-velvet-pad", 60, 0.26],
+    ["wave-balafon", 67, 0.39]
+  ],
+  "Progressive house": [
+    ["vd-punch-kick", 0, 1],
+    ["vd-crowd-clap", 0, 0.48],
+    ["vd-glass-closed", 0, 0.26],
+    ["vd-glass-open", 0, 0.22],
+    ["wave-pulse-bass", 36, 0.52],
+    ["wave-analog-strings", 60, 0.26],
+    ["wave-trance-pluck", 67, 0.39]
+  ],
+  "Acid house": [
+    ["vd-club-kick", 0, 1],
+    ["vd-stack-clap", 0, 0.48],
+    ["vd-rust-closed", 0, 0.26],
+    ["vd-rust-open", 0, 0.22],
+    ["wave-acid-bass", 36, 0.52],
+    ["wave-clavinet", 60, 0.31],
+    ["wave-acid-lead", 67, 0.38]
+  ],
+  "French house": [
+    ["vd-tape-kick", 0, 1],
+    ["vd-gated-clap", 0, 0.48],
+    ["vd-vinyl-closed", 0, 0.26],
+    ["vd-vinyl-open", 0, 0.22],
+    ["wave-picked-synth-bass", 36, 0.52],
+    ["wave-reed-keys", 60, 0.31],
+    ["wave-octave-lead", 67, 0.38]
+  ],
+  "Amapiano": [
+    ["vd-log-kick", 0, 1],
+    ["vd-snap-clap", 0, 0.48],
+    ["vd-silk-closed", 0, 0.26],
+    ["vd-silk-open", 0, 0.22],
+    ["wave-sub-bass", 36, 0.52],
+    ["wave-suitcase-keys", 60, 0.31],
+    ["wave-kalimba", 67, 0.39]
+  ],
+  "Techno": [
+    ["vd-warehouse-kick", 0, 1],
+    ["vd-rattle-snare", 0, 0.57],
+    ["vd-rust-closed", 0, 0.26],
+    ["vd-rust-open", 0, 0.22],
+    ["wave-fm-bass", 36, 0.52],
+    ["wave-frost-pad", 60, 0.26],
+    ["wave-sync-lead", 67, 0.38]
+  ],
+  "Minimal techno": [
+    ["vd-tight-kick", 0, 1],
+    ["vd-snap-clap", 0, 0.48],
+    ["vd-tight-closed", 0, 0.26],
+    ["vd-tight-open", 0, 0.22],
+    ["wave-pulse-bass", 36, 0.52],
+    ["wave-glass-pad", 60, 0.26],
+    ["wave-fm-mallet", 67, 0.39]
+  ],
+  "Industrial": [
+    ["vd-stomp-kick", 0, 1],
+    ["vd-crunch-snare", 0, 0.57],
+    ["vd-rust-closed", 0, 0.26],
+    ["vd-rust-open", 0, 0.22],
+    ["wave-fuzz-bass", 36, 0.52],
+    ["wave-slow-brass", 60, 0.26],
+    ["wave-sync-lead", 67, 0.38]
+  ],
+  "Trance": [
+    ["vd-punch-kick", 0, 1],
+    ["vd-gated-clap", 0, 0.48],
+    ["vd-glass-closed", 0, 0.26],
+    ["vd-glass-open", 0, 0.22],
+    ["wave-pulse-bass", 36, 0.52],
+    ["wave-shimmer-pad", 60, 0.26],
+    ["wave-supersaw", 67, 0.38]
+  ],
+  "Psytrance": [
+    ["vd-tight-kick", 0, 1],
+    ["vd-stack-clap", 0, 0.48],
+    ["vd-wire-closed", 0, 0.26],
+    ["vd-wire-open", 0, 0.22],
+    ["wave-acid-bass", 36, 0.52],
+    ["wave-orbit-pad", 60, 0.26],
+    ["wave-acid-lead", 67, 0.38]
+  ],
+  "Hardstyle": [
+    ["vd-warehouse-kick", 0, 1],
+    ["vd-stadium-snare", 0, 0.57],
+    ["vd-splash-closed", 0, 0.26],
+    ["vd-splash-open", 0, 0.22],
+    ["wave-fuzz-bass", 36, 0.52],
+    ["wave-choir-pad", 60, 0.26],
+    ["wave-supersaw", 67, 0.38]
+  ],
+  "UK garage": [
+    ["vd-punch-kick", 0, 1],
+    ["vd-snap-clap", 0, 0.48],
+    ["vd-silk-closed", 0, 0.26],
+    ["vd-silk-open", 0, 0.22],
+    ["wave-garage-bass", 36, 0.52],
+    ["wave-fm-tines", 60, 0.31],
+    ["wave-vocal-lead", 67, 0.38]
+  ],
+  "Speed garage": [
+    ["vd-club-kick", 0, 1],
+    ["vd-piccolo-snare", 0, 0.57],
+    ["vd-wire-closed", 0, 0.26],
+    ["vd-wire-open", 0, 0.22],
+    ["wave-reese-bass", 36, 0.52],
+    ["wave-drawbar-organ", 60, 0.31],
+    ["wave-whistle-lead", 67, 0.38]
+  ],
+  "Breakbeat": [
+    ["vd-room-kick", 0, 1],
+    ["vd-break-snare", 0, 0.57],
+    ["vd-splash-closed", 0, 0.26],
+    ["vd-splash-open", 0, 0.22],
+    ["wave-rubber-bass", 36, 0.52],
+    ["wave-clavinet", 60, 0.31],
+    ["wave-square-lead", 67, 0.38]
+  ],
+  "Drum and bass": [
+    ["vd-punch-kick", 0, 1],
+    ["vd-break-snare", 0, 0.57],
+    ["vd-tight-closed", 0, 0.26],
+    ["vd-tight-open", 0, 0.22],
+    ["wave-reese-bass", 36, 0.52],
+    ["wave-glass-pad", 60, 0.26],
+    ["wave-saw-lead", 67, 0.38]
+  ],
+  "Liquid DnB": [
+    ["vd-air-kick", 0, 1],
+    ["vd-pocket-snare", 0, 0.57],
+    ["vd-silk-closed", 0, 0.26],
+    ["vd-silk-open", 0, 0.22],
+    ["wave-sub-bass", 36, 0.52],
+    ["wave-suitcase-keys", 60, 0.31],
+    ["wave-harp-pluck", 67, 0.39]
+  ],
+  "Jungle": [
+    ["vd-room-kick", 0, 1],
+    ["vd-rattle-snare", 0, 0.57],
+    ["vd-vinyl-closed", 0, 0.26],
+    ["vd-vinyl-open", 0, 0.22],
+    ["wave-dub-bass", 36, 0.52],
+    ["wave-orbit-pad", 60, 0.26],
+    ["wave-steel-pan", 67, 0.39]
+  ],
+  "Dubstep": [
+    ["vd-sub-kick", 0, 1],
+    ["vd-crunch-snare", 0, 0.57],
+    ["vd-wire-closed", 0, 0.26],
+    ["vd-wire-open", 0, 0.22],
+    ["wave-wobble-bass", 36, 0.52],
+    ["wave-frost-pad", 60, 0.26],
+    ["wave-sync-lead", 67, 0.38]
+  ],
+  "Future bass": [
+    ["vd-club-kick", 0, 1],
+    ["vd-crowd-clap", 0, 0.48],
+    ["vd-glass-closed", 0, 0.26],
+    ["vd-glass-open", 0, 0.22],
+    ["wave-808-bass", 36, 0.52],
+    ["wave-shimmer-pad", 60, 0.26],
+    ["wave-vocal-lead", 67, 0.38]
+  ],
+  "Trap": [
+    ["vd-punch-kick", 0, 1],
+    ["vd-snap-clap", 0, 0.48],
+    ["vd-tight-closed", 0, 0.26],
+    ["vd-tight-open", 0, 0.22],
+    ["wave-808-bass", 36, 0.52],
+    ["wave-choir-pad", 60, 0.26],
+    ["vsco-glockenspiel", 79, 0.28]
+  ],
+  "Drill": [
+    ["vd-tight-kick", 0, 1],
+    ["vd-piccolo-snare", 0, 0.57],
+    ["vd-glass-closed", 0, 0.26],
+    ["vd-glass-open", 0, 0.22],
+    ["wave-808-bass", 36, 0.52],
+    ["vsco-violins-tremolo", 69, 0.39],
+    ["wave-crystal-bell", 67, 0.39]
+  ],
+  "Boom bap": [
+    ["vd-tape-kick", 0, 1],
+    ["vd-pocket-snare", 0, 0.57],
+    ["vd-dust-closed", 0, 0.26],
+    ["vd-dust-open", 0, 0.22],
+    ["bass-electric-E2", 40, 0.8],
+    ["wave-suitcase-keys", 60, 0.31],
+    ["saxophone-C4", 60, 0.58]
+  ],
+  "Lo-fi hip hop": [
+    ["vd-dust-kick", 0, 1],
+    ["vd-brush-snare", 0, 0.57],
+    ["vd-dust-closed", 0, 0.26],
+    ["vd-dust-open", 0, 0.22],
+    ["contrabass-A2", 45, 0.58],
+    ["wave-worn-tape-keys", 60, 0.31],
+    ["flute-C4", 60, 0.58]
+  ],
+  "Trip hop": [
+    ["vd-dust-kick", 0, 1],
+    ["vd-crunch-snare", 0, 0.57],
+    ["vd-vinyl-closed", 0, 0.26],
+    ["vd-vinyl-open", 0, 0.22],
+    ["wave-dub-bass", 36, 0.52],
+    ["wave-tape-strings", 60, 0.26],
+    ["wave-theremin", 67, 0.38]
+  ],
+  "R&B": [
+    ["vd-air-kick", 0, 1],
+    ["vd-snap-clap", 0, 0.48],
+    ["vd-silk-closed", 0, 0.26],
+    ["vd-silk-open", 0, 0.22],
+    ["wave-sub-bass", 36, 0.52],
+    ["wave-fm-tines", 60, 0.31],
+    ["wave-whistle-lead", 67, 0.38]
+  ],
+  "Neo soul": [
+    ["vd-felt-kick", 0, 1],
+    ["vd-pocket-snare", 0, 0.57],
+    ["vd-silk-closed", 0, 0.26],
+    ["vd-silk-open", 0, 0.22],
+    ["bass-electric-E2", 40, 0.8],
+    ["wave-suitcase-keys", 60, 0.31],
+    ["guitar-electric-C4", 60, 0.86]
+  ],
+  "Funk": [
+    ["vd-tight-kick", 0, 1],
+    ["vd-pocket-snare", 0, 0.57],
+    ["vd-wire-closed", 0, 0.26],
+    ["vd-wire-open", 0, 0.22],
+    ["bass-electric-E2", 40, 0.8],
+    ["wave-clavinet", 60, 0.31],
+    ["vsco-trumpet-staccato", 67, 0.39]
+  ],
+  "Pop": [
+    ["vd-punch-kick", 0, 1],
+    ["vd-stack-clap", 0, 0.48],
+    ["vd-glass-closed", 0, 0.26],
+    ["vd-glass-open", 0, 0.22],
+    ["wave-rubber-bass", 36, 0.52],
+    ["wave-electric-grand", 60, 0.31],
+    ["wave-vocal-lead", 67, 0.38]
+  ],
+  "Synthwave": [
+    ["vd-tape-kick", 0, 1],
+    ["vd-gated-clap", 0, 0.48],
+    ["vd-splash-closed", 0, 0.26],
+    ["vd-splash-open", 0, 0.22],
+    ["wave-pulse-bass", 36, 0.52],
+    ["wave-analog-strings", 60, 0.26],
+    ["wave-octave-lead", 67, 0.38]
+  ],
+  "Electro": [
+    ["vd-tight-kick", 0, 1],
+    ["vd-stack-clap", 0, 0.48],
+    ["vd-wire-closed", 0, 0.26],
+    ["vd-wire-open", 0, 0.22],
+    ["wave-fm-bass", 36, 0.52],
+    ["wave-reed-keys", 60, 0.31],
+    ["wave-chip-lead", 67, 0.38]
+  ],
+  "Chiptune": [
+    ["vd-tight-kick", 0, 1],
+    ["vd-snap-clap", 0, 0.48],
+    ["vd-tight-closed", 0, 0.26],
+    ["vd-tight-open", 0, 0.22],
+    ["wave-pulse-bass", 36, 0.52],
+    ["wave-square-lead", 67, 0.38],
+    ["wave-chip-lead", 67, 0.38]
+  ],
+  "Indie rock": [
+    ["vd-room-kick", 0, 1],
+    ["vd-pocket-snare", 0, 0.57],
+    ["vd-splash-closed", 0, 0.26],
+    ["vd-splash-open", 0, 0.22],
+    ["bass-electric-E2", 40, 0.8],
+    ["guitar-acoustic-C4", 60, 0.58],
+    ["guitar-electric-C4", 60, 0.86]
+  ],
+  "Arena rock": [
+    ["vd-stomp-kick", 0, 1],
+    ["vd-stadium-snare", 0, 0.57],
+    ["vd-splash-closed", 0, 0.26],
+    ["vd-splash-open", 0, 0.22],
+    ["wave-fuzz-bass", 36, 0.52],
+    ["wave-rock-organ", 60, 0.31],
+    ["guitar-electric-C4", 60, 0.86]
+  ],
+  "Punk": [
+    ["vd-room-kick", 0, 1],
+    ["vd-break-snare", 0, 0.57],
+    ["vd-rust-closed", 0, 0.26],
+    ["vd-rust-open", 0, 0.22],
+    ["wave-picked-synth-bass", 36, 0.52],
+    ["guitar-electric-C4", 60, 0.86],
+    ["wave-octave-lead", 67, 0.38]
+  ],
+  "Metal": [
+    ["vd-stomp-kick", 0, 1],
+    ["vd-crunch-snare", 0, 0.57],
+    ["vd-splash-closed", 0, 0.26],
+    ["vd-splash-open", 0, 0.22],
+    ["wave-fuzz-bass", 36, 0.52],
+    ["wave-cathedral-organ", 60, 0.31],
+    ["guitar-electric-C4", 60, 0.86]
+  ],
+  "Country": [
+    ["vd-felt-kick", 0, 1],
+    ["vd-pocket-snare", 0, 0.57],
+    ["vd-vinyl-closed", 0, 0.26],
+    ["vd-vinyl-open", 0, 0.22],
+    ["bass-electric-E2", 40, 0.8],
+    ["guitar-acoustic-C4", 60, 0.58],
+    ["vsco-violin-vibrato", 69, 0.39]
+  ],
+  "Jazz": [
+    ["vd-felt-kick", 0, 1],
+    ["vd-brush-snare", 0, 0.57],
+    ["vd-splash-closed", 0, 0.26],
+    ["vd-splash-open", 0, 0.22],
+    ["vsco-bass-pizzicato", 40, 0.48],
+    ["vsco-upright-piano", 60, 0.39],
+    ["saxophone-C4", 60, 0.58]
+  ],
+  "Bossa nova": [
+    ["vd-felt-kick", 0, 1],
+    ["vd-brush-snare", 0, 0.57],
+    ["vd-silk-closed", 0, 0.26],
+    ["vd-silk-open", 0, 0.22],
+    ["vsco-bass-pizzicato", 40, 0.48],
+    ["guitar-nylon-A3", 57, 0.58],
+    ["vsco-concert-flute", 69, 0.39]
+  ],
+  "Reggae": [
+    ["vd-felt-kick", 0, 1],
+    ["vd-dub-snare", 0, 0.57],
+    ["vd-silk-closed", 0, 0.26],
+    ["vd-silk-open", 0, 0.22],
+    ["wave-dub-bass", 36, 0.52],
+    ["wave-drawbar-organ", 60, 0.31],
+    ["guitar-electric-C4", 60, 0.86]
+  ],
+  "Dub": [
+    ["vd-sub-kick", 0, 1],
+    ["vd-dub-snare", 0, 0.57],
+    ["vd-dust-closed", 0, 0.26],
+    ["vd-dust-open", 0, 0.22],
+    ["wave-dub-bass", 36, 0.52],
+    ["wave-reed-organ", 60, 0.31],
+    ["vsco-tenor-trombone", 53, 0.39]
+  ],
+  "Dancehall": [
+    ["vd-club-kick", 0, 1],
+    ["vd-piccolo-snare", 0, 0.57],
+    ["vd-tight-closed", 0, 0.26],
+    ["vd-tight-open", 0, 0.22],
+    ["wave-dub-bass", 36, 0.52],
+    ["wave-fm-tines", 60, 0.31],
+    ["wave-steel-pan", 67, 0.39]
+  ],
+  "Reggaeton": [
+    ["vd-sub-kick", 0, 1],
+    ["vd-palm-clap", 0, 0.48],
+    ["vd-glass-closed", 0, 0.26],
+    ["vd-glass-open", 0, 0.22],
+    ["wave-808-bass", 36, 0.52],
+    ["guitar-nylon-A3", 57, 0.58],
+    ["wave-muted-pluck", 67, 0.39]
+  ],
+  "Afrobeats": [
+    ["vd-air-kick", 0, 1],
+    ["vd-palm-clap", 0, 0.48],
+    ["vd-silk-closed", 0, 0.26],
+    ["vd-silk-open", 0, 0.22],
+    ["wave-rubber-bass", 36, 0.52],
+    ["guitar-nylon-A3", 57, 0.58],
+    ["wave-kalimba", 67, 0.39]
+  ],
+  "Baile funk": [
+    ["vd-stomp-kick", 0, 1],
+    ["vd-snap-clap", 0, 0.48],
+    ["vd-wire-closed", 0, 0.26],
+    ["vd-wire-open", 0, 0.22],
+    ["wave-808-bass", 36, 0.52],
+    ["wave-slow-brass", 60, 0.26],
+    ["wave-whistle-lead", 67, 0.38]
+  ],
+  "Cinematic": [
+    ["vd-stomp-kick", 0, 1],
+    ["vd-stadium-snare", 0, 0.57],
+    ["vd-splash-closed", 0, 0.26],
+    ["vd-splash-open", 0, 0.22],
+    ["vsco-bowed-bass", 40, 0.48],
+    ["vsco-violins", 69, 0.39],
+    ["vsco-concert-horn", 60, 0.39]
+  ],
+  "Ambient": [
+    ["vd-air-kick", 0, 1],
+    ["vd-brush-snare", 0, 0.57],
+    ["vd-silk-closed", 0, 0.26],
+    ["vd-silk-open", 0, 0.22],
+    ["wave-sub-bass", 36, 0.52],
+    ["wave-ocean-pad", 60, 0.26],
+    ["wave-chime", 67, 0.39]
   ]
 }

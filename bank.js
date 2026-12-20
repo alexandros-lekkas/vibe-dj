@@ -1,20 +1,50 @@
-const sounds = {};
+const sounds = {},
+  pendingSamples = new Map();
 let kits,
+  grooves,
   library = {};
 async function loadBank() {
-  kits = await (await get("/kits")).json();
-  library = await (await get("/library")).json();
-  const names = new Set(Object.values(library).map((e) => e[0]));
+  [kits, library, grooves] = await Promise.all(
+    ["/kits", "/library", "/grooves.json"].map(async (path) =>
+      (await get(path)).json(),
+    ),
+  );
+}
+async function sample(name) {
+  if (sounds[name]) return sounds[name];
+  if (!pendingSamples.has(name)) {
+    const task = get("/samples/" + name)
+      .then((r) => r.arrayBuffer())
+      .then((data) => ctx.decodeAudioData(data))
+      .then((buffer) => (sounds[name] = buffer.getChannelData(0)))
+      .finally(() => pendingSamples.delete(name));
+    pendingSamples.set(name, task);
+  }
+  return pendingSamples.get(name);
+}
+async function ensureSamples(score) {
+  const names = new Set();
+  for (const [p, notes] of Object.entries(score.tracks)) {
+    if (!notes.length) continue;
+    const chosen = library[score.instruments[p]];
+    const i = baseParts.indexOf(p);
+    if (chosen) names.add(chosen[0]);
+    else if (p === "hats") {
+      for (const [, , pitch] of notes)
+        names.add(kits[score.genre][pitch === 46 ? 3 : 2][0]);
+    } else names.add(kits[score.genre][i > 2 ? i + 1 : i][0]);
+  }
+  const bank = {};
   await Promise.all(
     [...names].map(async (name) => {
       try {
-        const data = await (await get("/samples/" + name)).arrayBuffer();
-        sounds[name] = (await ctx.decodeAudioData(data)).getChannelData(0);
-      } catch (e) {
-        console.warn("Using synth fallback", name, e);
+        bank[name] = await sample(name);
+      } catch (error) {
+        console.warn("Using synth fallback", name, error);
       }
     }),
   );
+  return bank;
 }
 function assignSound(note, genre, choice) {
   const index =

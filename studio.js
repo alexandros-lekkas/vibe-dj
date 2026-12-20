@@ -44,6 +44,21 @@ function clean(raw) {
   )
     throw Error("Invalid score settings.");
   const result = { ...blank(), bpm, bars, genre, key, swing };
+  if (raw.markers?.length) {
+    if (!Array.isArray(raw.markers) || raw.markers.length > bars)
+      throw Error("Invalid song sections.");
+    result.markers = raw.markers.map(({ bar, name }, i) => {
+      if (
+        !Number.isInteger(bar) ||
+        (i === 0 ? bar !== 0 : bar <= raw.markers[i - 1].bar) ||
+        bar >= bars ||
+        typeof name !== "string" ||
+        name.length > 50
+      )
+        throw Error("Invalid song section.");
+      return { bar, name };
+    });
+  }
   let count = 0;
   for (const [p, notes] of Object.entries(tracks)) {
     if (
@@ -86,19 +101,20 @@ function moveTo(index) {
   if (index < 0 || index >= project.history.length) return;
   project.index = index;
   persist();
-  load({ name: "Song", score: current() });
+  return load({ name: "Song", score: current() });
 }
 function save(score) {
   const data = clean(score);
   project.history = project.history.slice(0, project.index + 1).slice(-24);
   project.history.push(data);
-  moveTo(project.history.length - 1);
+  return moveTo(project.history.length - 1);
 }
 function applyPatch(original, patch) {
   const song = structuredClone(original);
   for (const field of ["bpm", "swing", "genre", "key", "bars"])
     if (Object.hasOwn(patch, field)) song[field] = patch[field];
   if (song.bars !== original.bars) {
+    delete song.markers;
     if (!Number.isInteger(song.bars) || song.bars < 1 || song.bars > 256)
       throw Error("Invalid bar count.");
     for (const [p, notes] of Object.entries(original.tracks)) {
@@ -202,7 +218,7 @@ $("#composer").onsubmit = async (e) => {
     if (!response.ok) throw Error(patch.error);
     if (current() !== source)
       throw Error("Song changed during this edit. Try again.");
-    save(applyPatch(source, patch));
+    await save(applyPatch(source, patch));
     feedback(String(patch.summary || "Updated"));
     if ($("#direction").value.trim() === prompt) $("#direction").value = "";
     if (!playing) jump(0, true);

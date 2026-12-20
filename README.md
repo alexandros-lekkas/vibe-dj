@@ -33,7 +33,7 @@ Run `uv run ruff check`, `uv run ruff format --check` and `uv run pytest -q` to 
 
 ## Live studio
 
-Install FFmpeg, run `python3 fetch_samples.py` once, then run `python3 preview.py` and open http://localhost:49321. On Linux with a systemd user session, `sh start-preview.sh` keeps the player available between sessions.
+Install FFmpeg, run `uv run fetch_samples.py` once, then run `python3 preview.py` and open http://localhost:49321. On Linux with a systemd user session, `sh start-preview.sh` keeps the player available between sessions.
 
 Use **+ Hum** to import up to 90 seconds of a single melody. The browser detects notes locally, estimates a key on an empty song and fits new parts to an existing key. Longer phrases extend the loop. Click a lane to seek, expand it to choose a sound, or use M and S to mute and solo for listening. Change key or genre during playback. The audio thread applies edits on a beat.
 
@@ -51,3 +51,11 @@ The installer downloads, trims and converts individual samples to mono FLAC loca
 - [Oramics Sampled](https://github.com/oramics/sampled) hosts the [LM-2](https://github.com/oramics/sampled/tree/master/DM/LM-2) and [Detroit TR-909](https://github.com/oramics/sampled/tree/master/DM/TR-909/Detroit) kits. Check upstream terms before distributing sounds or releasing music, particularly for the Detroit kit where licensing is unclear.
 
 Run `node --test synth.test.js` for the live engine tests.
+
+## Making a full song
+
+Choose a genre to change the default instruments. **Groove** writes its kick, clap and hi-hat patterns across the song and applies its tempo and swing. Undo restores the previous version. **Sounds** auditions a sample when you click its name. Choose a track to replace its sound, or use Layer to double its notes on a new track.
+
+**Arrange** turns a 1–32 bar loop into a Pop, Club or Short arrangement, adding backing for sparse loops. Section names above the timeline are seek buttons. Save downloads the editable JSON with those sections. WAV exports the entire stereo song, including muted tracks. Long exports need enough browser memory to hold the full mix.
+
+See [sound sources and credits](docs/samples.md) for recording licences, generated instruments and the limitations of the legacy kits.

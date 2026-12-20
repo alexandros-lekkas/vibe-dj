@@ -12,7 +12,7 @@
       color-scheme: dark;
       --edge: #2b2b33;
       --muted: #adadbd;
-      --accent: #c4b5fd;
+      --accent: #ff8059;
       --panel: #131317;
       --label: 188px;
     }
@@ -185,7 +185,7 @@
       width: 132px;
     }
     #choices select:focus-visible {
-      border-color: #b8a2ff;
+      border-color: #ff8059;
     }
     #play {
       background: var(--accent);
@@ -195,10 +195,10 @@
       border-radius: 10px;
     }
     #play:not(:disabled):hover {
-      background: #ddd6fe;
+      background: #ffa685;
     }
     #play:disabled {
-      background: #665b84;
+      background: #765348;
     }
     #play svg {
       width: 20px;
@@ -214,12 +214,12 @@
       padding: 0 12px;
     }
     #loop[aria-pressed="true"] {
-      background: #28203c;
-      color: #d3c2ff;
-      border-color: #534272;
+      background: #34231e;
+      color: #ff956d;
+      border-color: #734131;
     }
     #loop[aria-pressed="true"]:hover {
-      background: #382b52;
+      background: #472c23;
     }
     #loopState {
       min-width: 20px;
@@ -239,8 +239,8 @@
       text-transform: none;
     }
     #choices select.audition {
-      color: #e0d4ff;
-      border-color: #695790;
+      color: #ffccbb;
+      border-color: #98624d;
     }
     #choices select:disabled {
       cursor: default;
@@ -318,14 +318,14 @@
       background: #19191f;
     }
     #grid.looping #ruler {
-      background: #221e30;
+      background: #30231f;
     }
     #grid.looping #ruler:after {
       content: "";
       position: absolute;
       inset: 0 0 auto;
       height: 6px;
-      border: solid #b69bf6;
+      border: solid #ff8059;
       border-width: 2px 2px 0;
       pointer-events: none;
     }
@@ -469,7 +469,7 @@
     }
     .tools button:focus-visible,
     #loop:focus-visible {
-      outline: 2px solid #e7dcff;
+      outline: 2px solid #ffe2d2;
       outline-offset: 2px;
     }
     #rows {
@@ -501,7 +501,7 @@
       width: 1px;
       top: 25px;
       bottom: 0;
-      box-shadow: 0 0 6px #beacff80;
+      box-shadow: 0 0 6px #ff805960;
     }
     #cursor:before {
       width: 10px;
@@ -738,6 +738,160 @@
         font-size: 13px;
       }
     }
+    #production,
+    #destination,
+    .dialog-title,
+    .searchbox,
+    #sections {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #production button,
+    #destination button {
+      background: var(--panel);
+      border-color: var(--edge);
+      font-size: 13px;
+    }
+    #production button:hover,
+    #destination button:hover {
+      background: #292930;
+    }
+    #production {
+      margin-bottom: 12px;
+    }
+    #production ~ nav {
+      margin-top: 0;
+    }
+    .lane-toggle svg {
+      color: var(--tone);
+    }
+    .tools span:before {
+      display: none;
+    }
+    .tools span {
+      padding-left: 0;
+    }
+    dialog {
+      background: #151517;
+      border: 1px solid #383838;
+      border-radius: 16px;
+      color: #f5f3ee;
+      width: min(440px, 94vw);
+      padding: 16px;
+      box-shadow: 0 20px 80px #0009;
+    }
+    dialog::backdrop {
+      background: #0009;
+    }
+    .dialog-title {
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+    #formsList button,
+    #results button {
+      width: 100%;
+      justify-content: start;
+      height: 40px;
+      font-weight: 500;
+    }
+    #formsList span {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .searchbox {
+      border: 1px solid #39393c;
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--muted);
+    }
+    #query {
+      font: inherit;
+      flex: 1;
+      min-width: 0;
+      background: none;
+      border: 0;
+      outline: none;
+    }
+    .searchbox:focus-within {
+      border-color: var(--accent);
+    }
+    #results {
+      height: min(46dvh, 380px);
+      overflow: auto;
+      margin: 10px 0;
+    }
+    #results button svg:last-child {
+      margin-left: auto;
+      width: 12px;
+    }
+    #results button[aria-pressed="true"] {
+      background: #35221b;
+      color: var(--accent);
+    }
+    #destination {
+      padding-top: 12px;
+      border-top: 1px solid var(--edge);
+    }
+    #destination select {
+      margin: 0;
+      flex: 1;
+      max-width: none;
+    }
+    #sections {
+      gap: 0;
+      background: var(--panel);
+      padding-left: var(--label);
+      padding-right: var(--scrollbar, 0px);
+    }
+    #sections button {
+      min-width: 0;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-radius: 0;
+      color: #ece7dd;
+      font: 500 12px system-ui;
+      padding: 0 4px;
+      border-left: 1px solid #484744;
+      height: 28px;
+      text-align: left;
+    }
+    #sections button:nth-child(even) {
+      background: #ffffff09;
+    }
+    #sections button:hover {
+      color: var(--accent);
+    }
+    @media (max-width: 600px) {
+      #actions span {
+        display: none;
+      }
+      #production button {
+        flex: 1;
+        gap: 4px;
+        padding: 0 4px;
+        font-size: 12px;
+      }
+      #sections {
+        padding: 0;
+        overflow: auto;
+      }
+      #sections button {
+        min-width: max-content;
+        padding: 0 10px;
+      }
+      .tools .lane-toggle::before {
+        display: none;
+      }
+      .lane-toggle svg {
+        width: 14px;
+      }
+    }
   </style>
   <main>
     <header>
@@ -747,28 +901,45 @@
         >No takes yet</span
       >
       <div id="actions">
-        <button id="undo" title="Undo" aria-label="Undo" disabled>
-          <svg viewBox="0 0 24 24">
-            <path
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              d="m9 4-6 6 6 6M3 10h11a6 6 0 0 1 6 6v4"
-            />
-          </svg>
+        <button
+          data-icon="undo"
+          id="undo"
+          title="Undo"
+          aria-label="Undo"
+          disabled
+        ></button>
+        <button
+          data-icon="redo"
+          id="redo"
+          title="Redo"
+          aria-label="Redo"
+          disabled
+        ></button>
+        <button data-icon="newSong" id="newSong" aria-label="New" title="New">
+          <span>New</span></button
+        ><button
+          data-icon="openSong"
+          id="openSong"
+          aria-label="Open"
+          title="Open"
+        >
+          <span>Open</span></button
+        ><button
+          data-icon="download"
+          id="download"
+          aria-label="Save"
+          title="Save"
+        >
+          <span>Save</span>
         </button>
-        <button id="redo" title="Redo" aria-label="Redo" disabled>
-          <svg viewBox="0 0 24 24">
-            <path
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              d="m15 4 6 6-6 6m6-6H10a6 6 0 0 0-6 6v4"
-            />
-          </svg>
+        <button
+          data-icon="wav"
+          id="wav"
+          title="Export stereo WAV"
+          aria-label="Export stereo WAV"
+        >
+          <span>WAV</span>
         </button>
-        <button id="newSong">New</button><button id="openSong">Open</button
-        ><button id="download">Save</button>
         <input id="file" type="file" accept=".json" hidden />
       </div>
     </header>
@@ -784,47 +955,65 @@
       />
       <input id="recording" type="file" accept="audio/*" hidden />
       <button
+        data-icon="hum"
         id="hum"
         type="button"
         title="Import a hummed melody"
         aria-label="Import a hummed melody"
       >
-        + Hum
+        Hum
       </button>
-      <button id="compose" aria-label="Compose">
-        <svg viewBox="0 0 24 24">
-          <path
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            d="M12 21V4m-7 7 7-7 7 7"
-          />
-        </svg>
-      </button>
+      <button data-icon="compose" id="compose" aria-label="Compose"></button>
     </form>
     <div id="response" role="status"></div>
-    <nav>
-      <button id="play" aria-label="Play">
-        <svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z" /></svg>
-      </button>
-      <button id="reset" aria-label="Restart">
-        <svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zm14 0L8 12l11 7z" /></svg>
-      </button>
+    <div id="production">
+      <button data-icon="browse" id="browse">Sounds</button>
       <button
+        data-icon="groove"
+        id="groove"
+        title="Apply this genre’s drums, tempo and swing"
+      >
+        Groove
+      </button>
+      <button data-icon="arrange" id="arrange">Arrange</button>
+    </div>
+    <dialog id="forms">
+      <div class="dialog-title">
+        Arrange song<button data-icon="close" aria-label="Close"></button>
+      </div>
+      <div id="formsList"></div>
+    </dialog>
+    <dialog id="picker">
+      <div class="dialog-title">
+        Sounds<button data-icon="close" aria-label="Close"></button>
+      </div>
+      <div class="searchbox">
+        <span data-icon="search"></span
+        ><input
+          id="query"
+          type="search"
+          placeholder="Search sounds"
+          aria-label="Search sounds"
+        />
+      </div>
+      <div id="results"></div>
+      <div id="destination">
+        <select id="target" aria-label="Track"></select>
+        <button id="apply">Replace</button>
+        <button id="layer" data-icon="layer">Layer</button>
+      </div>
+    </dialog>
+    <nav>
+      <button data-icon="play" id="play" aria-label="Play"></button>
+      <button data-icon="reset" id="reset" aria-label="Restart"></button>
+      <button
+        data-icon="loop"
         id="loop"
         aria-label="Loop"
         title="Loop (L)"
         aria-keyshortcuts="L"
         aria-pressed="true"
       >
-        <svg
-          viewBox="0 0 24 24"
-          style="fill: none; stroke: currentColor; stroke-width: 2"
-        >
-          <path
-            d="M3 11V9q0-3 3-3h14m-4-4 4 4-4 4m5 3v2q0 3-3 3H4m4-4-4 4 4 4"
-          />
-        </svg>
         Loop <span id="loopState">On</span>
       </button>
       <time><span id="elapsed">0:00</span><span id="end"></span></time>
@@ -842,6 +1031,7 @@
         >
       </div>
     </nav>
+    <div id="sections"></div>
     <div id="grid">
       <span id="bar">Bar —</span>
       <div id="ruler">
@@ -852,13 +1042,14 @@
       <div id="cursor" hidden></div>
     </div>
   </main>
+  <script src="/icons.js"></script>
   <script>
     const $ = (s) => document.querySelector(s);
     const colors = {
       kick: "#ff926f",
       clap: "#ffcd72",
       hats: "#f58ada",
-      bass: "#ae94ff",
+      bass: "#95b8ed",
       keys: "#70cdfd",
       lead: "#65eed3",
     };
@@ -1023,15 +1214,15 @@
       menu.id = "sound-" + laneID(p);
       menu.setAttribute("aria-label", "Instrument for " + p);
       const def =
-        song?.instruments?.[p] ??
-        (song && baseParts.includes(p)
+        song && baseParts.includes(p)
           ? kits[song.genre]?.[
               baseParts.indexOf(p) + (baseParts.indexOf(p) > 2 ? 1 : 0)
             ]?.[0]
-          : null);
-      menu.add(
-        new Option(def ? "Auto · " + def.replaceAll("-", " ") : "Auto", ""),
-      );
+          : null;
+      if (baseParts.includes(p))
+        menu.add(
+          new Option(def ? "Auto · " + def.replaceAll("-", " ") : "Auto", ""),
+        );
       if (song) {
         for (const [title, percussion] of [
           ["Drums", true],
@@ -1072,6 +1263,15 @@
           '<div class="tools"><button class="lane-toggle"><span></span></button></div><canvas></canvas>';
         if (song ? drumLane(p) : i < 3) row.classList.add("drum");
         const toggle = row.querySelector(".lane-toggle");
+        toggle.prepend(
+          icon(
+            song?.instruments?.[p]
+              ? soundIcon(song.instruments[p], drumLane(p))
+              : baseParts.includes(p)
+                ? p
+                : soundIcon(p, drumLane(p)),
+          ),
+        );
         const menu = instrumentControl(p);
         toggle.disabled = !song;
         toggle.setAttribute("aria-controls", menu.id);
@@ -1190,10 +1390,7 @@
       $("#grid").classList.toggle("looping", loop && !!song);
       $("#loopState").textContent = loop ? "On" : "Off";
       $("#play").setAttribute("aria-label", playing ? "Pause" : "Play");
-      $("#play path").setAttribute(
-        "d",
-        playing ? "M5 4h5v16H5zm9 0h5v16h-5z" : "M6 3v18l15-9z",
-      );
+      $("#play").replaceChildren(icon(playing ? "pause" : "play"));
       for (const b of document.querySelectorAll("nav button,#ruler input"))
         b.disabled = !song;
       $("#cursor").hidden = !song;
@@ -1212,6 +1409,7 @@
       }
       buildRows();
       syncChoices(s);
+      showSections(s);
 
       offset = 0;
       status("");
@@ -1242,6 +1440,7 @@
     };
     seek.oninput = () => jump(seek.value * song.length);
     window.onkeydown = (e) => {
+      if (document.querySelector("dialog[open]")) return;
       if (
         song &&
         e.code === "KeyL" &&
@@ -1298,7 +1497,15 @@
       const id = ++serial;
       try {
         const data = structuredClone(item.score || current());
+        const bank = await ensureSamples(data);
         if (id !== serial) return;
+        // Keep the outgoing samples available until the beat-aligned handoff.
+        if (playing && song) {
+          for (const { sample } of song.compiled.notes) {
+            if (sounds[sample]) bank[sample] = sounds[sample];
+          }
+        }
+        synth.port.postMessage({ type: "bank", sounds: bank });
         const s = {
           name: item.name,
           ...data,
@@ -1353,7 +1560,7 @@
         numberOfInputs: 0,
         outputChannelCount: [2],
       });
-      synth.port.postMessage({ type: "bank", sounds });
+
       synth.port.onmessage = onClock;
       synth.onprocessorerror = () => status("Synth error");
       synth.outputGain = ctx.createGain();
@@ -1397,5 +1604,8 @@
   </script>
   <script src="/bank.js"></script>
   <script src="/reload.js"></script>
+  <script src="/arrange.js"></script>
+  <script src="/mixdown.js"></script>
   <script src="/studio.js"></script>
+  <script src="/production.js"></script>
 </html>

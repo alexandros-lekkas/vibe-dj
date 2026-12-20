@@ -16,6 +16,15 @@ from sequence import events
 ROOT = Path(__file__).resolve().parent
 TAKES = ROOT / "takes"
 SAMPLES = {v[0] for v in LIBRARY.values()}
+SCRIPTS = {
+    "icons.js",
+    "studio.js",
+    "bank.js",
+    "production.js",
+    "mixdown.js",
+    "arrange.js",
+    "reload.js",
+}
 
 
 @lru_cache(maxsize=128)
@@ -93,7 +102,7 @@ def catalog():
 def assets():
     versions = {
         name: str((ROOT / name).stat().st_mtime_ns)
-        for name in ("player.html", "synth.js", "reload.js", "bank.js", "studio.js")
+        for name in ("player.html", "synth.js", "grooves.json", "favicon.svg", *SCRIPTS)
     }
     for sample in SAMPLES:
         path = ROOT / "samples" / (sample + ".flac")
@@ -180,17 +189,14 @@ class Player(BaseHTTPRequestHandler):
         if path == "/":
             body = (ROOT / "player.html").read_bytes()
             mime = "text/html; charset=utf-8"
-        elif path == "/studio.js":
-            body = (ROOT / "studio.js").read_bytes()
+        elif path.startswith("/") and path[1:] in SCRIPTS:
+            body = (ROOT / path[1:]).read_bytes()
             mime = "text/javascript"
         elif path == "/account":
             return self.reply({"connected": composer.connected()})
-        elif path == "/bank.js":
-            body = (ROOT / "bank.js").read_bytes()
-            mime = "text/javascript"
-        elif path == "/reload.js":
-            body = (ROOT / "reload.js").read_bytes()
-            mime = "text/javascript"
+        elif path == "/grooves.json":
+            body = (ROOT / "grooves.json").read_bytes()
+            mime = "application/json"
         elif path == "/synth.js":
             body = (ROOT / "synth.js").read_bytes()
             version = parse_qs(urlsplit(self.path).query).get("v", [""])[0]

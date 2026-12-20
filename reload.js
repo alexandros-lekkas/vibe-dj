@@ -38,7 +38,7 @@ function watchAssets(event) {
   assetVersions = next;
   if (!prev) return;
   const changed = Object.keys(next).filter(
-    (k) => !k.includes(".") && next[k] !== prev[k],
+    (k) => !k.includes(".") && sounds[k] && next[k] !== prev[k],
   );
   if (changed.length) {
     Promise.all(
@@ -56,10 +56,9 @@ function watchAssets(event) {
       .catch(() => status("Sample update failed"));
   }
   if (
-    prev["player.html"] !== next["player.html"] ||
-    prev["bank.js"] !== next["bank.js"] ||
-    prev["studio.js"] !== next["studio.js"] ||
-    prev["reload.js"] !== next["reload.js"]
+    Object.keys(next).some(
+      (k) => k.includes(".") && k !== "synth.js" && next[k] !== prev[k],
+    )
   ) {
     if ($("#direction").value || $("#compose").disabled) {
       status("Update ready");
